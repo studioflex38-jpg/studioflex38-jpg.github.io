@@ -4,57 +4,89 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
 <title>Chilagu Legacy Cinema</title>
-<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
 <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
 <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
 <style>
 :root{--purple:#7C3AED;--pink:#EC4899;--gradient:linear-gradient(90deg,var(--purple),var(--pink));--bg:#050505;--card:#0F0F0F;--gold:#FFD700}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:#e5e5e5;font-family:'Montserrat',sans-serif;font-size:12px;-webkit-touch-callout:none}
-.header{padding:8px 12px;background:#000;display:flex;gap:8px;align-items:center;position:sticky;top:0;z-index:10;border-bottom:1px solid #1a1a1a}
-.header img{width:32px;height:32px;cursor:pointer;flex-shrink:0}
-.header h1{margin:0;font-size:13px;font-weight:800;font-family:'Orbitron',sans-serif;background:var(--gradient);-webkit-background-clip:text;-webkit-text-fill-color:transparent;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1}
-.wallet-btn{background:var(--gradient);border:none;color:#fff;font-weight:700;font-size:11px;padding:7px 12px;border-radius:20px;cursor:pointer;white-space:nowrap;flex-shrink:0;width:auto}
-.hero-banner{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;background:#000;margin-bottom:10px;border-bottom:1px solid #1a1a1a}
+/* ===== STREAMING HEADER ===== */
+.header{padding:10px 12px;background:rgba(0,0,0,.9);backdrop-filter:blur(10px);display:flex;gap:10px;align-items:center;position:sticky;top:0;z-index:20;border-bottom:1px solid #1a1a1a}
+.header img{width:36px;height:36px;cursor:pointer;flex-shrink:0;border-radius:50%;border:1px solid #333}
+.header h1{margin:0;font-size:14px;font-weight:800;font-family:'Orbitron',sans-serif;background:var(--gradient);-webkit-background-clip:text;-webkit-text-fill-color:transparent;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1}
+.header h1 small{display:block;font-size:7px;letter-spacing:3px;color:#888;-webkit-text-fill-color:#888;font-family:'Montserrat',sans-serif;margin-top:2px}
+.wallet-btn{background:var(--gradient);border:none;color:#fff;font-weight:700;font-size:11px;padding:8px 14px;border-radius:20px;cursor:pointer;white-space:nowrap;flex-shrink:0;width:auto;box-shadow:0 4px 15px rgba(236,72,153,.4)}
+/* ===== STREAMING HERO ===== */
+.hero-banner{position:relative;width:100%;aspect-ratio:16/9;max-height:420px;overflow:hidden;background:#000;margin-bottom:14px}
 .hero-slide{position:absolute;width:100%;height:100%;opacity:0;transition:opacity 0.8s}
 .hero-slide.active{opacity:1}
 .hero-slide img{width:100%;height:100%;object-fit:cover;background:#000}
-.hero-overlay{position:absolute;inset:0;background:linear-gradient(90deg,rgba(124,58,237,0.3) 0%,transparent 60%);pointer-events:none}
-.hero-content{position:absolute;bottom:12px;left:12px;z-index:2;max-width:75%}
-.hero-content h2{margin:0 0 6px;font-size:14px;font-weight:800;font-family:'Orbitron',sans-serif;background:var(--gradient);-webkit-background-clip:text;-webkit-text-fill-color:transparent;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.hero-btn{padding:6px 14px;background:var(--gradient);border-radius:20px;color:#fff;font-weight:700;font-size:10px;border:none;width:auto}
-.hero-dots{position:absolute;bottom:8px;left:12px;display:flex;gap:5px;z-index:2}
-.dot{width:5px;height:5px;border-radius:50%;background:#333}.dot.active{background:var(--gradient);width:16px;border-radius:8px}
-.section{margin-bottom:16px}
-.section-header{padding:0 12px;margin-bottom:6px}
-.section-title{font-size:13px;font-weight:800;text-transform:uppercase;display:flex;align-items:center;gap:6px;color:#fff;letter-spacing:.5px}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(to top,#050505 2%,rgba(5,5,5,.2) 45%,transparent 70%),linear-gradient(90deg,rgba(0,0,0,.7) 0%,transparent 60%);pointer-events:none}
+.hero-content{position:absolute;bottom:18px;left:14px;z-index:2;max-width:88%}
+.hero-tag{font-size:8px;letter-spacing:2px;background:var(--gradient);padding:3px 8px;border-radius:4px;font-weight:800;display:inline-block;margin-bottom:7px}
+.hero-content h2{margin:0 0 5px;font-size:20px;font-weight:800;font-family:'Orbitron',sans-serif;color:#fff;line-height:1.1;text-shadow:0 2px 10px #000;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.hero-meta{font-size:10px;color:#bbb;margin-bottom:10px;display:flex;gap:8px;align-items:center}
+.hero-meta b{color:var(--gold)}
+.hero-actions{display:flex;gap:8px}
+.hero-btn{padding:9px 18px;background:var(--gradient);border-radius:20px;color:#fff;font-weight:800;font-size:11px;border:none;width:auto}
+.hero-btn2{padding:9px 16px;background:rgba(255,255,255,.15);backdrop-filter:blur(5px);border:1px solid rgba(255,255,255,.3);border-radius:20px;color:#fff;font-weight:700;font-size:11px;width:auto}
+.hero-dots{position:absolute;bottom:10px;right:14px;display:flex;gap:5px;z-index:2}
+.dot{width:5px;height:5px;border-radius:50%;background:rgba(255,255,255,.4)}.dot.active{background:#fff;width:16px;border-radius:8px}
+.section{margin-bottom:18px}
+.section-header{padding:0 12px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center}
+.section-title{font-size:14px;font-weight:800;text-transform:uppercase;display:flex;align-items:center;gap:6px;color:#fff;letter-spacing:.5px}
 .section-title.fire::before{content:"";display:inline-block;width:12px;height:12px;background:linear-gradient(45deg,#FF4500,#FF0000);clip-path:polygon(50% 0%,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%)}
+.section-more{font-size:10px;color:#888}
+/* ===== STREAMING POSTER ROWS ===== */
 .row-wrap{display:flex;flex-direction:column;gap:10px;padding:0 12px}
-.row{position:relative;display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x mandatory;padding-bottom:4px;scroll-behavior:smooth;align-items:flex-start}
+.row{position:relative;display:flex;gap:12px;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x mandatory;padding-bottom:6px;scroll-behavior:smooth;align-items:flex-start}
 .row::-webkit-scrollbar{display:none}
 .row-container{position:relative}
 .row-fade{position:absolute;top:0;right:0;bottom:4px;width:42px;background:linear-gradient(90deg,transparent,rgba(0,0,0,0.95));pointer-events:none;z-index:3;display:none}
 .row-more{position:absolute;top:38%;right:4px;transform:translateY(-50%);width:32px;height:32px;border-radius:50%;background:var(--gradient);border:2px solid #fff;color:#fff;font-size:20px;font-weight:900;line-height:1;display:flex;align-items:center;justify-content:center;z-index:4;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,0.7);padding:0;animation:pulseMore 1.6s infinite}
 @keyframes pulseMore{0%,100%{transform:translateY(-50%) scale(1)}50%{transform:translateY(-50%) scale(1.12)}}
 .row-more.hidden{display:none}
-.card{flex:0 0 48%;max-width:48%;background:transparent;border-radius:10px;overflow:hidden;cursor:pointer;position:relative;border:none;scroll-snap-align:start;display:flex;flex-direction:column}
-.card img{width:100%;aspect-ratio:16/9;object-fit:cover;background:#000;display:block;border-radius:10px}
-.card p{padding:7px 2px 1px;margin:0;font-size:12px;font-weight:700;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#fff}
-.card-views{display:flex;align-items:center;gap:4px;padding:1px 2px 2px;font-size:10px;color:#888}
+/* POSTER CARD - STREAMING STYLE */
+.card{flex:0 0 32%;max-width:135px;background:#0F0F0F;border-radius:12px;overflow:hidden;cursor:pointer;position:relative;border:1px solid #1a1a1a;scroll-snap-align:start;display:flex;flex-direction:column;transition:transform .2s}
+.card:active{transform:scale(.96)}
+.card img{width:100%;aspect-ratio:2/3;object-fit:cover;background:#111;display:block;border-radius:12px 12px 0 0}
+.card p{padding:8px 7px 1px;margin:0;font-size:11px;font-weight:700;line-height:1.2;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;color:#fff;min-height:28px}
+.card-views{display:flex;align-items:center;gap:4px;padding:2px 7px 8px;font-size:10px;color:#888}
 .eye-icon{width:12px;height:12px;border:1.5px solid #888;border-radius:75% 15%;position:relative;transform:rotate(45deg);flex-shrink:0}
 .eye-icon::before{content:"";position:absolute;top:50%;left:50%;width:5px;height:5px;background:#888;border-radius:50%;transform:translate(-50%,-50%)}
 .eye-icon::after{content:"";position:absolute;top:50%;left:50%;width:2px;height:2px;background:#050505;border-radius:50%;transform:translate(-50%,-50%)}
 .badge-star{position:absolute;top:6px;right:6px;font-size:14px;background:var(--gradient);-webkit-background-clip:text;-webkit-text-fill-color:transparent;z-index:2}
-.trend-badge{position:absolute;top:6px;left:6px;background:linear-gradient(45deg,#FF4500,#FF0000);padding:2px 5px;border-radius:4px;font-size:8px;font-weight:800;z-index:2}
-.badge-premium{position:absolute;bottom:42px;left:6px;background:linear-gradient(45deg,#FFD700,#FFA500);color:#000;padding:2px 5px;border-radius:4px;font-size:7px;font-weight:900;z-index:2;white-space:nowrap}
-.badge-gold{position:absolute;bottom:42px;left:6px;background:#111;color:var(--gold);border:1px solid var(--gold);padding:2px 5px;border-radius:4px;font-size:7px;font-weight:800;z-index:2;white-space:nowrap}
-.badge-token{position:absolute;bottom:42px;left:6px;background:#7C3AED;color:#fff;padding:2px 5px;border-radius:4px;font-size:7px;font-weight:800;z-index:2;white-space:nowrap}
-.ep-count{position:absolute;bottom:42px;right:6px;background:rgba(0,0,0,0.85);padding:2px 5px;border-radius:4px;font-size:8px;z-index:2}
+.trend-badge{position:absolute;top:6px;left:6px;background:linear-gradient(45deg,#FF4500,#FF0000);padding:3px 6px;border-radius:4px;font-size:8px;font-weight:800;z-index:2}
+.badge-premium{position:absolute;top:28px;left:6px;background:linear-gradient(45deg,#FFD700,#FFA500);color:#000;padding:2px 5px;border-radius:4px;font-size:7px;font-weight:900;z-index:2;white-space:nowrap}
+.badge-gold{position:absolute;top:28px;left:6px;background:#111;color:var(--gold);border:1px solid var(--gold);padding:2px 5px;border-radius:4px;font-size:7px;font-weight:800;z-index:2;white-space:nowrap}
+.badge-token{position:absolute;top:28px;left:6px;background:#7C3AED;color:#fff;padding:2px 5px;border-radius:4px;font-size:7px;font-weight:800;z-index:2;white-space:nowrap}
+.ep-count{position:absolute;bottom:52px;right:6px;background:rgba(0,0,0,0.85);padding:2px 5px;border-radius:4px;font-size:8px;z-index:2}
 .sub-categories{display:flex;gap:6px;overflow-x:auto;padding:0 12px;margin-bottom:8px}
-.sub-cat-btn{padding:5px 12px;background:#111;border-radius:15px;border:1px solid #222;color:#aaa;font-weight:600;font-size:11px;white-space:nowrap;cursor:pointer;width:auto}
+.sub-cat-btn{padding:6px 14px;background:#111;border-radius:15px;border:1px solid #222;color:#aaa;font-weight:600;font-size:11px;white-space:nowrap;cursor:pointer;width:auto}
 .sub-cat-btn.active{background:var(--gradient);border:none;color:#fff}
-.search-box{padding:0 12px;margin-bottom:10px}
-.search-box input{width:100%;padding:9px 12px;background:#111;border:1px solid #222;border-radius:20px;color:#fff;font-size:12px}
+.search-box{padding:0 12px;margin-bottom:12px}
+.search-box input{width:100%;padding:11px 14px;background:#111;border:1px solid #222;border-radius:20px;color:#fff;font-size:12px}
+/* ===== POSTER DETAILS PAGE - STREAMING ===== */
+.detail-overlay{position:fixed;top:0;left:0;width:100%;height:100%;background:#050505;z-index:90;display:none;overflow-y:auto;animation:fadeIn .25s}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.detail-hero{position:relative;width:100%;aspect-ratio:16/10;overflow:hidden}
+.detail-hero img{width:100%;height:100%;object-fit:cover}
+.detail-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,#050505 5%,transparent 60%)}
+.detail-close{position:absolute;top:12px;left:12px;z-index:5;width:34px;height:34px;border-radius:50%;background:rgba(0,0,0,.7);border:1px solid #333;color:#fff;font-size:18px;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.detail-body{padding:0 16px 30px;margin-top:-40px;position:relative;z-index:2}
+.detail-poster-row{display:flex;gap:14px;align-items:flex-end}
+.detail-poster{width:110px;aspect-ratio:2/3;object-fit:cover;border-radius:12px;border:2px solid #222;box-shadow:0 10px 30px rgba(0,0,0,.8);flex-shrink:0}
+.detail-title{font-size:18px;font-weight:800;line-height:1.1;margin:0 0 6px;color:#fff}
+.detail-meta{font-size:11px;color:#aaa;display:flex;gap:8px;flex-wrap:wrap;margin-bottom:4px}
+.detail-meta span{background:#1a1a1a;padding:3px 8px;border-radius:10px}
+.detail-meta b{color:var(--gold)}
+.detail-desc{font-size:12px;line-height:1.7;color:#ccc;background:#111;border:1px solid #222;border-radius:12px;padding:12px;margin:14px 0}
+.detail-play{width:100%;padding:14px;background:var(--gradient);border:none;border-radius:12px;color:#fff;font-weight:800;font-size:13px}
+.detail-info-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.detail-info{background:#111;border:1px solid #222;border-radius:10px;padding:10px}
+.detail-info small{color:#888;font-size:10px;display:block}
+.detail-info b{font-size:12px}
 .overlay{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.98);justify-content:center;align-items:center;z-index:99;overflow-y:auto}
 .box{background:var(--card);padding:16px;border-radius:12px;width:95%;max-width:700px;max-height:95vh;overflow-y:auto;border:1px solid #222}
 input,select,button{width:100%;padding:11px;margin-top:8px;border-radius:8px;border:1px solid #222;background:#0a0a0a;color:#fff;font-size:12px}
@@ -96,10 +128,29 @@ button{background:var(--gradient);color:#fff;font-weight:700;border:none;cursor:
 </style>
 </head>
 <body onload="load()">
-<div class="header"><img src="https://i.postimg.cc/LXYGQT8w/In-Shot-20260523-092931092-removebg-preview.png" onclick="logoClick()"><h1>Chilagu Legacy Cinema</h1><button class="wallet-btn" onclick="openWallet()">🪙 <span id="walletBalance">0</span></button></div>
+<div class="header"><img src="https://i.postimg.cc/LXYGQT8w/In-Shot-20260523-092931092-removebg-preview.png" onclick="logoClick()"><h1>Chilagu Legacy Cinema<small>STREAMING • ORIGINAL</small></h1><button class="wallet-btn" onclick="openWallet()">🪙 <span id="walletBalance">0</span></button></div>
 <div class="hero-banner" id="heroBanner"></div>
-<div class="section" id="trendingSection"><div class="section-header"><div class="section-title"><span class="fire"></span>HOT</div></div><div class="row-wrap" id="trendingWrap"></div></div>
-<div class="section"><div class="section-header"><div class="section-title">HOME</div></div><div class="sub-categories"><button class="sub-cat-btn active" onclick="filterSubCat('all',this)">all</button><button class="sub-cat-btn" onclick="filterSubCat('action',this)">action</button><button class="sub-cat-btn" onclick="filterSubCat('love',this)">love</button><button class="sub-cat-btn" onclick="filterSubCat('drama',this)">drama</button><button class="sub-cat-btn" onclick="filterSubCat('thriller',this)">thriller</button></div><div class="search-box"><input type="text" id="searchInput" placeholder="Tafuta movie..." onkeyup="searchMovies()"></div><div class="row-wrap" id="homeWrap"></div></div>
+<div class="section" id="trendingSection"><div class="section-header"><div class="section-title"><span class="fire"></span>HOT • TRENDING NOW</div><div class="section-more">See all ›</div></div><div class="row-wrap" id="trendingWrap"></div></div>
+<div class="section"><div class="section-header"><div class="section-title">HOME • BROWSE ALL</div></div><div class="sub-categories"><button class="sub-cat-btn active" onclick="filterSubCat('all',this)">All</button><button class="sub-cat-btn" onclick="filterSubCat('action',this)">Action</button><button class="sub-cat-btn" onclick="filterSubCat('love',this)">Love</button><button class="sub-cat-btn" onclick="filterSubCat('drama',this)">Drama</button><button class="sub-cat-btn" onclick="filterSubCat('thriller',this)">Thriller</button></div><div class="search-box"><input type="text" id="searchInput" placeholder="🔍 Tafuta movie, series..." onkeyup="searchMovies()"></div><div class="row-wrap" id="homeWrap"></div></div>
+
+<!-- ===== POSTER DETAILS / INFO PAGE ===== -->
+<div class="detail-overlay" id="detailBox">
+  <div class="detail-hero"><img id="detailHeroImg" src=""><span class="detail-close" onclick="closeDetails()">‹</span></div>
+  <div class="detail-body">
+    <div class="detail-poster-row"><img class="detail-poster" id="detailPoster" src=""><div><h2 class="detail-title" id="detailTitle"></h2><div class="detail-meta" id="detailMeta"></div></div></div>
+    <div class="detail-desc" id="detailDesc"></div>
+    <button class="detail-play" id="detailPlayBtn" onclick="playFromDetails()">▶ TAZAMA SASA</button>
+    <button class="btn-dark" id="detailEpisodesBtn" onclick="openEpisodesFromDetails()" style="display:none">📺 ONA EPISODES ZOTE</button>
+    <div class="detail-info-grid">
+      <div class="detail-info"><small>CATEGORY</small><b id="detailCat"></b></div>
+      <div class="detail-info"><small>TYPE</small><b id="detailType"></b></div>
+      <div class="detail-info"><small>VIEWS</small><b id="detailViews"></b></div>
+      <div class="detail-info"><small>ACCESS</small><b id="detailAccess"></b></div>
+    </div>
+    <button class="btn-gray" onclick="closeDetails()">← RUDI NYUMA</button>
+  </div>
+</div>
+
 <div id="toast" class="toast"></div>
 <div class="overlay" id="walletBox"><div class="box" style="max-width:440px">
 <h3 style="font-family:Orbitron;font-size:14px">🪙 Wallet Yangu</h3>
@@ -197,9 +248,10 @@ const DEFAULT_NETWORKS = [
   {id:4,name:"HaloPesa",number:"0686436004",owner:"Moshi Idd",ussd:"*150*88#",color:"#FF6B00",initial:"H"}
 ];
 let clicks=0, editingId=null, appSettings={}, allMovies=[], currentSubCat='all', searchQuery='', currentPlayData={}, chosenNetwork=null, ussdDialed=false, ussdTime=0, selectedPack=TOKEN_PACKS[1], walletTokens=0, walletEmail='', walletPassStored='', walletDocId=null, viewTimer=null, viewCounted={}, failedAttempts=0, lockedUntil=0, tokenTimer=null, watchSeconds=0, isPlaying=false, lastDeductMinute=0, pendingMovieId=null;
+let currentDetail=null, currentDetailGroup=null;
 var firebaseConfig={apiKey:"AIzaSyCVDXKkOYlhr5ez_dfA-jOQ8Ve_UXw5qWk",projectId:"chilagu-update"};
 firebase.initializeApp(firebaseConfig);var db=firebase.firestore();
-// ===== DEEP LINK - CLICK KUTOKA EMAIL = INAINGIA NDANI YA MOVIE MOJA KWA MOJA =====
+// ===== DEEP LINK =====
 function getAppBaseUrl(){ return window.location.origin + window.location.pathname; }
 function getMovieDeepLink(movieId){ return getAppBaseUrl() + "?movie=" + movieId; }
 function getMovieIdFromUrl(){ try{ return new URLSearchParams(window.location.search).get("movie"); }catch(e){ return null; } }
@@ -207,7 +259,6 @@ function openMovieFromDeepLink(movieId){
   if(!movieId) return;
   var m = allMovies.find(x=>x.docId===movieId);
   if(!m) return;
-  // Kama ni Series, fungua Episodes. Kama ni Singo, checkAccess ita-play au itamdai Token
   if(m.type==="series"){
     var base = m.title.replace(/ep\s*\d+/i,"").replace(/episode\s*\d+/i,"").trim();
     openEpisodes(base);
@@ -216,6 +267,37 @@ function openMovieFromDeepLink(movieId){
   }
   try{ window.history.replaceState({}, "", getAppBaseUrl()); }catch(e){}
 }
+// ===== STREAMING DETAILS - MPYA, HAIGUSI MFUMO =====
+function openDetails(docId){
+  var m = allMovies.find(x=>x.docId===docId); if(!m) return;
+  currentDetail=m; currentDetailGroup=null;
+  fillDetails(m, null);
+  document.getElementById('detailBox').style.display='block'; window.scrollTo(0,0);
+}
+function openDetailsGroup(title){
+  var eps = allMovies.filter(x=>x.type=='series' && x.title.includes(title));
+  if(!eps.length) return; var first = eps[0];
+  currentDetail=first; currentDetailGroup=title;
+  fillDetails(first, eps);
+  document.getElementById('detailBox').style.display='block'; window.scrollTo(0,0);
+}
+function fillDetails(m, eps){
+  document.getElementById('detailHeroImg').src=m.thumbnail;
+  document.getElementById('detailPoster').src=m.thumbnail;
+  document.getElementById('detailTitle').innerText=m.title;
+  var accessTxt = (!m.price||m.price==0)?'FREE • Bure':(m.price>=250?'👑 PREMIUM • '+m.price+' Token':m.price>=150?'⭐ GOLD • '+m.price+' Token':'🪙 '+m.price+' Token');
+  document.getElementById('detailMeta').innerHTML='<span>'+(m.cat||'').toUpperCase()+'</span><span>'+(m.type||'').toUpperCase()+'</span><span>⭐ '+(m.trending?'HOT':'NEW')+'</span>';
+  document.getElementById('detailDesc').innerHTML = '<b style="color:#fff">Kuhusu Project Hii:</b><br><br>'+(m.title)+' ni project kutoka Chilagu Legacy Cinema. '+ (eps? 'Series hii ina Episodes '+eps.length+' - chagua episode unayotaka kuitazama.':'Movie hii ni '+ (m.type||'singo') +' ya '+ (m.cat||'') +'. Bonyeza TAZAMA SASA kuianza.') + '<br><br><span style="color:#888">Ukitazama, Token 1 itakatwa kila baada ya dakika 1 kwa movie za kulipia. Movie za FREE ni bure kabisa.</span>';
+  document.getElementById('detailCat').innerText=(m.cat||'-').toUpperCase();
+  document.getElementById('detailType').innerText=(eps? 'SERIES • '+eps.length+' Episodes' : (m.type||'').toUpperCase());
+  document.getElementById('detailViews').innerText= eps? eps.reduce((s,e)=>s+(e.views||0),0) : (m.views||0);
+  document.getElementById('detailAccess').innerText=accessTxt;
+  document.getElementById('detailPlayBtn').innerText = eps? '▶ TAZAMA EPISODE YA KWANZA' : '▶ TAZAMA SASA • ' + accessTxt;
+  document.getElementById('detailEpisodesBtn').style.display = eps? 'block':'none';
+}
+function closeDetails(){ document.getElementById('detailBox').style.display='none'; currentDetail=null; currentDetailGroup=null; }
+function playFromDetails(){ if(!currentDetail) return; if(currentDetailGroup){ openEpisodes(currentDetailGroup); return; } checkAccess(currentDetail.docId, currentDetail.link, currentDetail.price||0, currentDetail.accessKey||""); }
+function openEpisodesFromDetails(){ if(currentDetailGroup) openEpisodes(currentDetailGroup); }
 function getDeviceId(){ let d = localStorage.getItem('chilagu_device'); if(!d){ d = 'DEV-' + Math.random().toString(36).substring(2,10).toUpperCase() + Date.now().toString().slice(-4); localStorage.setItem('chilagu_device', d); } return d; }
 function load(){
   pendingMovieId = getMovieIdFromUrl();
@@ -241,16 +323,12 @@ function delPay(id){appSettings.paymentMethods=appSettings.paymentMethods.filter
 function sendEmailToOne(email, payload){
   var url = GOOGLE_SCRIPT_URL;
   var body = JSON.stringify(Object.assign({email:email}, payload));
-  console.log("Kutuma Email kwa:", email, "Aina:", payload.type);
-  return fetch(url, {method:"POST", mode:"no-cors", headers:{"Content-Type":"text/plain;charset=utf-8"}, body: body})
-    .then(()=>{ console.log("Email imetumwa:", payload.type); })
-    .catch(e=>{ console.log("Email imeshindwa:", e); });
+  return fetch(url, {method:"POST", mode:"no-cors", headers:{"Content-Type":"text/plain;charset=utf-8"}, body: body}).then(()=>{}).catch(e=>{});
 }
 async function sendEmailToAll(payload){
   let snap = await db.collection("wallets").get();
   let count = 0; let promises = [];
   snap.forEach(doc=>{ let w = doc.data(); if(w.email){ count++; promises.push(sendEmailToOne(w.email, payload)); } });
-  console.log("Kutuma kwa wateja:", count);
   await Promise.all(promises);
   return count;
 }
@@ -258,18 +336,7 @@ async function sendBroadcast(){ let title = document.getElementById('broadcastTi
 async function notifyNewMovie(movieData, movieId){
   if(!document.getElementById('notifyUsers').checked) return;
   var deepLink = getMovieDeepLink(movieId);
-  console.log("Notify Movie:", movieData.title, "Deep Link:", deepLink);
-  await sendEmailToAll({
-    type:"new_movie",
-    movieTitle:movieData.title,
-    category:movieData.cat,
-    price:movieData.price,
-    movieId: movieId,
-    movieThumbnail: movieData.thumbnail,
-    movieLink: deepLink,
-    thumbnail: movieData.thumbnail,
-    link: deepLink
-  });
+  await sendEmailToAll({type:"new_movie",movieTitle:movieData.title,category:movieData.cat,price:movieData.price,movieId: movieId,movieThumbnail: movieData.thumbnail,movieLink: deepLink,thumbnail: movieData.thumbnail,link: deepLink});
 }
 function save(){
   let data={title:document.getElementById('t').value,thumbnail:document.getElementById('img').value,link:document.getElementById('v').value,type:document.getElementById('type').value,cat:document.getElementById('cat').value,price:parseInt(document.getElementById('price').value),accessKey:document.getElementById('accessKey').value,slide:document.getElementById('slide').checked,trending:document.getElementById('trending').checked,views:0};
@@ -294,14 +361,14 @@ function groupSeries(movies){let grouped = {};let singles = [];movies.forEach(m=
 function getBadge(m){ if(!m.price || m.price==0) return ''; if(m.price>=250) return `<div class="badge-premium">👑 PREMIUM ${m.price}</div>`; if(m.price>=150) return `<div class="badge-gold">⭐ GOLD ${m.price}</div>`; return `<div class="badge-token">🪙 ${m.price}</div>`; }
 function updateRowMore(rowEl){ let container = rowEl.parentElement; let btn = container.querySelector('.row-more'); let fade = container.querySelector('.row-fade'); if(!btn) return; let hasMore = rowEl.scrollWidth > rowEl.clientWidth + 5 && rowEl.scrollLeft + rowEl.clientWidth < rowEl.scrollWidth - 5; if(hasMore){ btn.classList.remove('hidden'); fade.style.display='block'; } else { btn.classList.add('hidden'); fade.style.display='none'; } }
 function setupRowMore(){ document.querySelectorAll('.row-container').forEach(cont=>{ let row = cont.querySelector('.row'); let btn = cont.querySelector('.row-more'); if(!row || !btn) return; row.addEventListener('scroll', ()=>updateRowMore(row)); btn.onclick = ()=>{ row.scrollBy({left: row.clientWidth * 0.8, behavior:'smooth'}); setTimeout(()=>updateRowMore(row), 400); }; setTimeout(()=>updateRowMore(row), 100); }); }
-function renderRow(containerId, movies, showTrendBadge=true){let {grouped, singles} = groupSeries(movies);let allItems = [...singles];Object.keys(grouped).forEach(key=>{allItems.push({isGroup:true, title:key, episodes:grouped[key]});});let chunks = chunkArray(allItems, 6);let h='';chunks.forEach(chunk=>{h += `<div class="row-container"><div class="row">`;chunk.forEach(item=>{if(item.isGroup){let firstEp = item.episodes[0];let totalViews = item.episodes.reduce((sum,ep)=>sum+(ep.views||0),0);let starBadge = firstEp.price>0? `<div class="badge-star">★</div>` : '';let trendBadge = (showTrendBadge && firstEp.trending)? `<div class="trend-badge">HOT</div>` : '';h+=`<div class="card" onclick="openEpisodes('${item.title}')"><img src="${firstEp.thumbnail}">${starBadge}${trendBadge}${getBadge(firstEp)}<div class="ep-count">${item.episodes.length} Ep</div><p>${item.title}</p><div class="card-views"><div class="eye-icon"></div>${totalViews}</div></div>`;}else{let m = item;let trendBadge = (showTrendBadge && m.trending)? `<div class="trend-badge">HOT</div>` : '';let starBadge = m.price>0? `<div class="badge-star">★</div>` : '';h+=`<div class="card" onclick="checkAccess('${m.docId}','${m.link}',${m.price||0},'${m.accessKey||''}')"><img src="${m.thumbnail}">${starBadge}${trendBadge}${getBadge(m)}<p>${m.title}</p><div class="card-views"><div class="eye-icon"></div>${m.views||0}</div></div>`;}});h += `</div><div class="row-fade"></div><button class="row-more" aria-label="Ona zaidi">+</button></div>`;});document.getElementById(containerId).innerHTML=h||'<p style="padding:10px;font-size:11px">Hakuna movie</p>'; setupRowMore(); }
+function renderRow(containerId, movies, showTrendBadge=true){let {grouped, singles} = groupSeries(movies);let allItems = [...singles];Object.keys(grouped).forEach(key=>{allItems.push({isGroup:true, title:key, episodes:grouped[key]});});let chunks = chunkArray(allItems, 6);let h='';chunks.forEach(chunk=>{h += `<div class="row-container"><div class="row">`;chunk.forEach(item=>{if(item.isGroup){let firstEp = item.episodes[0];let totalViews = item.episodes.reduce((sum,ep)=>sum+(ep.views||0),0);let starBadge = firstEp.price>0? `<div class="badge-star">★</div>` : '';let trendBadge = (showTrendBadge && firstEp.trending)? `<div class="trend-badge">HOT</div>` : '';h+=`<div class="card" onclick="openDetailsGroup('${item.title}')"><img src="${firstEp.thumbnail}">${starBadge}${trendBadge}${getBadge(firstEp)}<div class="ep-count">${item.episodes.length} Ep</div><p>${item.title}</p><div class="card-views"><div class="eye-icon"></div>${totalViews}</div></div>`;}else{let m = item;let trendBadge = (showTrendBadge && m.trending)? `<div class="trend-badge">HOT</div>` : '';let starBadge = m.price>0? `<div class="badge-star">★</div>` : '';h+=`<div class="card" onclick="openDetails('${m.docId}')"><img src="${m.thumbnail}">${starBadge}${trendBadge}${getBadge(m)}<p>${m.title}</p><div class="card-views"><div class="eye-icon"></div>${m.views||0}</div></div>`;}});h += `</div><div class="row-fade"></div><button class="row-more" aria-label="Ona zaidi">+</button></div>`;});document.getElementById(containerId).innerHTML=h||'<p style="padding:10px;font-size:11px">Hakuna movie</p>'; setupRowMore(); }
 function openEpisodes(seriesName){let episodes = allMovies.filter(m=>m.type=='series' && m.title.includes(seriesName));document.getElementById('episodeTitle').innerText = seriesName;let h = '';episodes.sort((a,b)=>a.title.localeCompare(b.title));episodes.forEach(ep=>{h += `<div class="episode-item" onclick="checkAccess('${ep.docId}','${ep.link}',${ep.price||0},'${ep.accessKey||''}');closeEpisode()"><b>${ep.title}</b> ${ep.price>0?`<span style="color:var(--pink)"> - Kuingia ${ep.price} Token</span>`:''}</div>`;});document.getElementById('episodeList').innerHTML = h;document.getElementById('episodeBox').style.display = 'flex';}
 function closeEpisode(){document.getElementById('episodeBox').style.display='none'}
 function searchMovies(){searchQuery = document.getElementById('searchInput').value.toLowerCase();renderHomeRow();}
 function renderTrendingRow(){let trendingMovies = allMovies.filter(m=>m.trending==true);document.getElementById('trendingSection').style.display = trendingMovies.length>0? 'block' : 'none';renderRow('trendingWrap', trendingMovies, true);}
 function renderHomeRow(){let filtered = allMovies;if(currentSubCat!='all'){filtered = filtered.filter(m=>m.cat==currentSubCat);}if(searchQuery!=''){filtered = filtered.filter(m=>m.title.toLowerCase().includes(searchQuery));}renderRow('homeWrap', filtered, false);}
 function filterSubCat(cat,btn){currentSubCat=cat;document.querySelectorAll('.sub-cat-btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');renderHomeRow();}
-function loadHeroBanner(){const banner = document.getElementById("heroBanner");const slideMovies = allMovies.filter(m => m.slide === true).slice(0,5);if(slideMovies.length === 0){ banner.style.display = "none"; return; }banner.style.display = "block";let slidesHTML = '';let dotsHTML = '';slideMovies.forEach((m, index)=>{slidesHTML += `<div class="hero-slide ${index===0?'active':''}"><img src="${m.thumbnail}"><div class="hero-overlay"></div><div class="hero-content"><h2>${m.title}</h2><button class="hero-btn" onclick="checkAccess('${m.docId}','${m.link}',${m.price||0},'${m.accessKey||''}')">Watching Trailer</button></div></div>`;dotsHTML += `<span class="dot ${index===0?'active':''}"></span>`;});banner.innerHTML = slidesHTML + `<div class="hero-dots">${dotsHTML}</div>`;let current=0; setInterval(()=>{current=(current+1)%slideMovies.length; document.querySelectorAll('.hero-slide').forEach(s=>s.classList.remove('active'));document.querySelectorAll('.dot').forEach(d=>d.classList.remove('active'));document.querySelectorAll('.hero-slide')[current].classList.add('active');document.querySelectorAll('.dot')[current].classList.add('active')},5000);}
+function loadHeroBanner(){const banner = document.getElementById("heroBanner");const slideMovies = allMovies.filter(m => m.slide === true).slice(0,5);if(slideMovies.length === 0){ banner.style.display = "none"; return; }banner.style.display = "block";let slidesHTML = '';let dotsHTML = '';slideMovies.forEach((m, index)=>{slidesHTML += `<div class="hero-slide ${index===0?'active':''}"><img src="${m.thumbnail}"><div class="hero-overlay"></div><div class="hero-content"><span class="hero-tag">⭐ FEATURED • CHILAGU ORIGINAL</span><h2>${m.title}</h2><div class="hero-meta"><span>★ ${(m.trending?'HOT':'NEW')}</span><span>${(m.cat||'').toUpperCase()}</span><span><b>${(!m.price||m.price==0)?'FREE':m.price+' TOKEN'}</b></span><span>👁 ${m.views||0}</span></div><div class="hero-actions"><button class="hero-btn" onclick="openDetails('${m.docId}')">▶ WATCH NOW</button><button class="hero-btn2" onclick="openDetails('${m.docId}')">ℹ️ MORE INFO</button></div></div></div>`;dotsHTML += `<span class="dot ${index===0?'active':''}"></span>`;});banner.innerHTML = slidesHTML + `<div class="hero-dots">${dotsHTML}</div>`;let current=0; setInterval(()=>{current=(current+1)%slideMovies.length; document.querySelectorAll('.hero-slide').forEach(s=>s.classList.remove('active'));document.querySelectorAll('.dot').forEach(d=>d.classList.remove('active'));document.querySelectorAll('.hero-slide')[current].classList.add('active');document.querySelectorAll('.dot')[current].classList.add('active')},5000);}
 function updateDots(step){ for(let i=1;i<=5;i++){ let el=document.getElementById('dot'+i); el.classList.remove('active','done'); if(i<step) el.classList.add('done'); if(i==step) el.classList.add('active'); } ['step1','step2','step3','step4','step5'].forEach((s,idx)=>{ document.getElementById(s).style.display = (idx+1==step)?'block':'none'; }); }
 function updateWalletUI(){document.getElementById('walletBalance').innerText=walletTokens; document.getElementById('walletBig').innerText=walletTokens; document.getElementById('walletEmailShow').innerText= walletEmail? walletEmail : 'Hujafungua Wallet'; if(walletEmail){document.getElementById('walletNotOpen').style.display='none'; document.getElementById('walletOpened').style.display='block';} else {document.getElementById('walletNotOpen').style.display='block'; document.getElementById('walletOpened').style.display='none';}}
 function saveWalletLocal(){ localStorage.setItem('chilagu_wallet', JSON.stringify({tokens:walletTokens,email:walletEmail,pass:walletPassStored,docId:walletDocId})); if(walletDocId){ db.collection("wallets").doc(walletDocId).update({tokens:walletTokens}); } }
